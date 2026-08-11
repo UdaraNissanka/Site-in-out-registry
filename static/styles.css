@@ -1,0 +1,227 @@
+body {
+    font-family: Arial, sans-serif;
+    /*background-color: #f4f4f4;*/
+    margin: 0;
+    padding: 20px;
+
+    background-image: url('back.jpg'); /* Replace with the path to your image */
+    background-size: cover; /* Ensures the image covers the entire background */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-attachment: fixed; /* Keeps the background fixed when scrolling */
+    background-position: center; /* Centers the image */
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+
+.navbar {
+    background-color: #2F3C7E;
+    padding: 1rem;
+    text-align: center;
+}
+
+.navbar a {
+    color: #FBEAEB;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+h2 {
+    text-align: center;
+    color: #2c5092;
+}
+
+button {
+    background-color: #132a55;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+button:hover {
+    background-color: #1d3a6b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #2c5092;
+    color: white;
+}
+
+.btn-danger {
+    background-color: rgb(233, 95, 95);
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-warning {
+    background-color: rgb(235, 186, 97);
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-out {
+    background-color: rgb(58, 221, 85);
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+/*Footer*/
+.footer {
+    background-color: #f3bd0c31; /* Background color */
+    color: rgba(245, 237, 237, 0.959); /* Text color */
+    text-align: center; /* Center text */
+    padding: 03px 0; /* Padding */
+    position: fixed; /* Fixed position at the bottom */
+    width: 100%; /* Full width */
+    bottom: 0; /* Align it to the bottom of the page */
+    left: 0; /* Align it to the left */
+}
+
+
+
+
+
+
+
+
+/* Basic Form Styles */
+form {
+    width: 100%;
+    max-width: 400px;  /* Reduced the maximum width */
+    margin: 50px auto;
+    padding: 10px;  /* Reduced padding for a more compact form */
+    border-radius: 10px;
+    background-color: #f5f5f5;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+form .form-label {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 4px;  /* Reduced margin for labels */
+    color: #2c5092;
+}
+
+form .form-control {
+    width: 100%;
+    padding: 8px;  /* Reduced padding inside input fields */
+    margin: 6px 0;  /* Reduced margin between fields */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus Styles */
+form .form-control:focus {
+    border-color: #2c5092;
+    box-shadow: 0 0 5px rgba(44, 80, 146, 0.5);
+    outline: none;
+}
+
+/* Input Styles */
+input[type="text"] {
+    text-transform: uppercase;
+}
+
+/* Hover effects on buttons */
+form button {
+    background-color: #2c5092;
+    color: #fff;
+    padding: 8px 15px;  /* Reduced padding for button */
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #1e3a7b;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    form {
+        padding: 12px;
+    }
+    form .form-label, form .form-control, form button {
+        font-size: 1rem;
+    }
+}
+
+
+
+.search-form {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Search Bar Styling */
+.search-bar {
+    padding: 8px 12px;
+    font-size: 14px;
+    width: 250px; /* Adjust width as needed */
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Search Button Styling */
+.search-button {
+    padding: 8px 12px;
+    font-size: 14px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background-color: #45a049;
+}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<body>
+    <div class="container mt-4">
+        <h2 class="text-center">Site Access Registry</h2>
+
+        <form action="{{ url_for('log') }}" method="get" class="search-form">
+            <input type="text" name="search" class="search-bar" placeholder="Search by Site ID" value="{{ request.args.get('search', '') }}">
+            <button type="submit" class="search-button">Search</button>
+        </form>
+
+        
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Site ID</th>
+                    <th>Name</th>
+                    <th>Contact Number</th>
+                    <th>In Time</th>
+                    <th>Out Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in entries %}
+                <tr>
+                    <td>{{ entry.site_id }}</td>
+                    <td>{{ entry.name }}</td>
+                    <td>{{ entry.contact_number }}</td>
+                    <td>{{ entry.in_time }}</td>
+                    <td>{{ entry.out_time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+{% endblock %}

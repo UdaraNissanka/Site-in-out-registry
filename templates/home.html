@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<body>
+    <!-- Add Entry Modal -->
+    <div class="modal fade" id="addEntryModal" tabindex="-1">
+        <h2 class="text-center">Site Access Registry</h2>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                
+                <div class="modal-body">
+                    <form action="{{ url_for('add_entry') }}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Site ID</label>
+                            <input type="text" name="site_id" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contact Number</label>
+                            <input type="text" name="contact_number" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Entry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container mt-4">
+        <form action="{{ url_for('home') }}" method="get" class="search-form">
+            <input type="text" name="search" class="search-bar" placeholder="Search by Site ID" value="{{ request.args.get('search', '') }}">
+            <button type="submit" class="search-button">Search</button>
+        </form>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Site ID</th>
+                    <th>Name</th>
+                    <th>Contact Number</th>
+                    <th>In Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in entries %}
+                <tr>
+                    <td>{{ entry.site_id }}</td>
+                    <td>{{ entry.name }}</td>
+                    <td>{{ entry.contact_number }}</td>
+                    <td>{{ entry.in_time }}</td>
+                    <td>
+                        <a href="{{ url_for('move_out', site_id=entry.site_id) }}" class="btn btn-out btn-sm">Out</a>
+                        <a href="{{ url_for('edit_entry', site_id=entry.site_id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ url_for('delete_entry', site_id=entry.site_id) }}" 
+                            class="btn btn-danger delete-btn"
+                            onclick="return confirm('Are you sure you want to delete this entry?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    
+
+    
+</body>
+{% endblock %}
+
